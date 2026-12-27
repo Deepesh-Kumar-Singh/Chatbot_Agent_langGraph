@@ -3,7 +3,6 @@ from langgraph.graph import StateGraph, START, END
 from typing import TypedDict, Annotated,Any,Dict,Optional
 from langchain_core.messages import BaseMessage, HumanMessage
 from langchain_core.runnables import RunnableConfig
-from langchain_huggingface import ChatHuggingFace,HuggingFaceEndpoint
 from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 from langgraph.graph.message import add_messages
 from langgraph.prebuilt import ToolNode, tools_condition
@@ -14,6 +13,7 @@ from dotenv import load_dotenv
 from langchain_community.vectorstores import FAISS
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_groq import ChatGroq
 import aiosqlite
 import requests
 import asyncio
@@ -49,10 +49,15 @@ def submit_async_task(coro):
 # -------------------
 # 1. LLM
 # -------------------
-lm=HuggingFaceEndpoint(repo_id="Qwen/Qwen3-235B-A22B-Instruct-2507",
-                        task="text-generation",
-                        huggingfacehub_api_token=os.getenv("HF_TOKEN"))
-llm=ChatHuggingFace(llm=lm)
+
+
+load_dotenv()
+
+llm = ChatGroq(
+    model="openai/gpt-oss-20b",
+    temperature=0,
+    api_key=os.getenv("GROQ_API_KEY")
+)
 # -------------------
 # 2. PDF retriever store (per thread)
 # -------------------
