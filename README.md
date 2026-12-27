@@ -1,6 +1,6 @@
 # 🤖 AI Chatbot using LangGraph, Groq & Streamlit
 
-An intelligent AI-powered chatbot built using **LangGraph, LangChain, Groq, and Streamlit**. The chatbot uses Groq's LLM inference to generate responses, supports tool calling, and provides an interactive conversational experience through a Streamlit web interface.
+An intelligent AI-powered chatbot built using **LangGraph, LangChain, Groq, and Streamlit**. The chatbot uses Groq's LLM inference to generate responses, supports tool calling, implemented **RAG and provides an interactive conversational experience through a Streamlit web interface.
 
 The project demonstrates how to build an AI chatbot using an agent-based architecture with LangGraph and integrate external tools into the conversational workflow.
 
@@ -9,6 +9,7 @@ The project demonstrates how to build an AI chatbot using an agent-based archite
 - **AI-Powered Conversations:** Generate intelligent responses using Groq LLMs.
 - **LangGraph Integration:** Manage chatbot execution through a graph-based workflow.
 - **Tool Calling:** Allow the LLM to invoke available tools based on user queries.
+- **Integrated rag:** Allow user to upload any document and it can answer from the document.
 - **Interactive UI:** Simple and user-friendly interface built with Streamlit.
 - **Streaming Responses:** Display AI-generated responses as they are produced.
 - **Asynchronous Execution:** Use asynchronous LLM invocation for efficient processing.
@@ -47,13 +48,13 @@ Follow these steps to run the chatbot on your local machine.
 Open your terminal or VS Code terminal and run:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+git clone https://github.com/Deepesh-Kumar-Singh/Chatbot_Agent_langGraph.git
 ```
 
 Navigate to the project directory:
 
 ```bash
-cd YOUR_REPOSITORY
+cd Chatbot_Agent_langGraph
 ```
 
 ### 2. Create a Virtual Environment
